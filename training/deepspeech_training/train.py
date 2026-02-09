@@ -247,10 +247,10 @@ def calculate_mean_edit_distance_and_loss(iterator, dropout, reuse):
     total_loss = tfv1.nn.ctc_loss(labels=batch_y, inputs=logits, sequence_length=batch_seq_len)
 
     # Check if any files lead to non finite loss
-    non_finite_files = tf.gather(batch_filenames, tfv1.where(~tf.math.is_finite(total_loss)))
+    non_finite_files = tfv1.gather(batch_filenames, tfv1.where(~tf.math.is_finite(total_loss)))
 
     # Calculate the average loss across the batch
-    avg_loss = tf.reduce_mean(input_tensor=total_loss)
+    avg_loss = tfv1.reduce_mean(input_tensor=total_loss)
 
     # Finally we return the average loss
     return avg_loss, non_finite_files
@@ -466,7 +466,7 @@ def train():
         metrics_init_ops = [iterator.make_initializer(metrics_set) for metrics_set in metrics_sets]
 
     # Dropout
-    dropout_rates = [tfv1.placeholder(tf.float32, name='dropout_{}'.format(i)) for i in range(6)]
+    dropout_rates = [tfv1.placeholder(tfv1.float32, name='dropout_{}'.format(i)) for i in range(6)]
     dropout_feed_dict = {
         dropout_rates[0]: FLAGS.dropout_rate,
         dropout_rates[1]: FLAGS.dropout_rate2,
