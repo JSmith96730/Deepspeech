@@ -69,8 +69,8 @@ def evaluate(test_csvs, create_model):
                              dropout=no_dropout)
 
     # Transpose to batch major and apply softmax for decoder
-    transposed = tf.nn.softmax(tf.transpose(a=logits, perm=[1, 0, 2]))
-
+    # transposed = tf.nn.softmax(tf.transpose(a=logits, perm=[1, 0, 2]))
+    transposed = tf.nn.softmax(tf.transpose(a=logits, perm=[2, 1, 0]))
     loss = tfv1.nn.ctc_loss(labels=batch_y,
                             inputs=logits,
                             sequence_length=batch_x_len)
